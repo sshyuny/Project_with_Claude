@@ -2,6 +2,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import com.exercise.Choice;
 import com.exercise.GameResult;
+import com.exercise.Game;
 
 public class CaseTest {
     
@@ -29,5 +30,23 @@ public class CaseTest {
         assertNotNull(GameResult.PLAYER1_WIN);
         assertNotNull(GameResult.PLAYER2_WIN);
         assertNotNull(GameResult.DRAW);
+    }
+    
+    @Test
+    void rock_vs_rock_should_be_draw() {
+        GameResult result = Game.judge(Choice.ROCK, Choice.ROCK);
+        assertEquals(GameResult.DRAW, result);
+    }
+    
+    @Test
+    void paper_vs_paper_should_be_draw() {
+        GameResult result = Game.judge(Choice.PAPER, Choice.PAPER);
+        assertEquals(GameResult.DRAW, result);
+    }
+    
+    @Test
+    void scissors_vs_scissors_should_be_draw() {
+        GameResult result = Game.judge(Choice.SCISSORS, Choice.SCISSORS);
+        assertEquals(GameResult.DRAW, result);
     }
 }
