@@ -85,4 +85,25 @@ public class CaseTest {
         GameResult result = Game.judge(Choice.PAPER, Choice.SCISSORS);
         assertEquals(GameResult.PLAYER2_WIN, result);
     }
+    
+    @Test
+    void judge_should_throw_exception_when_player1_choice_is_null() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Game.judge(null, Choice.ROCK);
+        });
+    }
+    
+    @Test
+    void judge_should_throw_exception_when_player2_choice_is_null() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Game.judge(Choice.ROCK, null);
+        });
+    }
+    
+    @Test
+    void judge_should_throw_exception_when_both_choices_are_null() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Game.judge(null, null);
+        });
+    }
 }

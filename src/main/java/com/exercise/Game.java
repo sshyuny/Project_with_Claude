@@ -3,6 +3,10 @@ package com.exercise;
 public class Game {
     
     public static GameResult judge(Choice player1Choice, Choice player2Choice) {
+        if (player1Choice == null || player2Choice == null) {
+            throw new IllegalArgumentException("Player choices cannot be null");
+        }
+        
         if (player1Choice == player2Choice) {
             return GameResult.DRAW;
         }
