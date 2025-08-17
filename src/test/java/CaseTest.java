@@ -49,4 +49,22 @@ public class CaseTest {
         GameResult result = Game.judge(Choice.SCISSORS, Choice.SCISSORS);
         assertEquals(GameResult.DRAW, result);
     }
+    
+    @Test
+    void rock_vs_scissors_should_be_player1_win() {
+        GameResult result = Game.judge(Choice.ROCK, Choice.SCISSORS);
+        assertEquals(GameResult.PLAYER1_WIN, result);
+    }
+    
+    @Test
+    void paper_vs_rock_should_be_player1_win() {
+        GameResult result = Game.judge(Choice.PAPER, Choice.ROCK);
+        assertEquals(GameResult.PLAYER1_WIN, result);
+    }
+    
+    @Test
+    void scissors_vs_paper_should_be_player1_win() {
+        GameResult result = Game.judge(Choice.SCISSORS, Choice.PAPER);
+        assertEquals(GameResult.PLAYER1_WIN, result);
+    }
 }
