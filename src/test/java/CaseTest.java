@@ -207,4 +207,38 @@ public class CaseTest {
         assertEquals("Eve", player1.getName());
         assertEquals("Frank", player2.getName());
     }
+    
+    // === 객체지향 Game 클래스 리팩토링 테스트 ===
+    
+    @Test
+    void oo_game_should_accept_two_players_in_constructor() {
+        Player player1 = new Player("Alice");
+        Player player2 = new Player("Bob");
+        
+        Game game = new Game(player1, player2);
+        
+        assertNotNull(game);
+    }
+    
+    @Test
+    void oo_game_should_return_player1() {
+        Player player1 = new Player("Charlie");
+        Player player2 = new Player("Diana");
+        
+        Game game = new Game(player1, player2);
+        
+        assertEquals(player1, game.getPlayer1());
+        assertEquals("Charlie", game.getPlayer1().getName());
+    }
+    
+    @Test
+    void oo_game_should_return_player2() {
+        Player player1 = new Player("Eve");
+        Player player2 = new Player("Frank");
+        
+        Game game = new Game(player1, player2);
+        
+        assertEquals(player2, game.getPlayer2());
+        assertEquals("Frank", game.getPlayer2().getName());
+    }
 }
