@@ -6,6 +6,9 @@ public class Game {
     private Player player2;
     
     public Game(Player player1, Player player2) {
+        if (player1 == null || player2 == null) {
+            throw new IllegalArgumentException("Players cannot be null");
+        }
         this.player1 = player1;
         this.player2 = player2;
     }

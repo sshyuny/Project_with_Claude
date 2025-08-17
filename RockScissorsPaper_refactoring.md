@@ -78,11 +78,11 @@ public Player getPlayer2() { ... }
 - [x] Game.judge()는 플레이어2 승리를 판정해야 한다
 - [x] Game.judge()는 무승부를 판정해야 한다
 
-### 4.3 예외 처리 테스트
-- [ ] player1이 null이면 IllegalArgumentException 발생
-- [ ] player2가 null이면 IllegalArgumentException 발생
-- [ ] 두 플레이어 모두 null이면 IllegalArgumentException 발생
-- [ ] 플레이어의 choice가 null이면 IllegalArgumentException 발생
+### 4.3 예외 처리 테스트 (완료)
+- [x] player1이 null이면 IllegalArgumentException 발생
+- [x] player2가 null이면 IllegalArgumentException 발생
+- [x] 두 플레이어 모두 null이면 IllegalArgumentException 발생
+- [x] 플레이어의 choice가 null이면 IllegalArgumentException 발생
 
 ### 4.4 통합 테스트
 - [ ] 새로운 방식으로 전체 게임 플로우 동작
@@ -102,11 +102,11 @@ public Player getPlayer2() { ... }
 2. ✅ judge() 메서드 구현 (Green)
 3. ✅ 기존 static 메서드 재사용
 
-### 단계 3: 예외 처리 테스트 및 구현
-1. 생성자 예외 처리 테스트 (Red)
-2. 생성자 예외 처리 구현 (Green)
-3. judge() 예외 처리 테스트 (Red)
-4. judge() 예외 처리 구현 (Green)
+### 단계 3: 예외 처리 테스트 및 구현 (완료)
+1. ✅ 생성자 예외 처리 테스트 (Red)
+2. ✅ 생성자 예외 처리 구현 (Green)
+3. ✅ judge() 예외 처리 테스트 (Red)
+4. ✅ judge() 예외 처리 구현 (Green)
 
 ### 단계 4: 통합 테스트 및 리팩토링
 1. 통합 테스트 작성
@@ -160,11 +160,11 @@ public class Game {
 ### 🎉 진행 완료 현황
 - ✅ **단계 1 완료** (15분) - 기본 구조 
 - ✅ **단계 2 완료** (10분) - 게임 판정
-- 🔄 **단계 3 진행 중** - 예외 처리
-- ⏳ **단계 4 대기 중** - 통합 테스트
+- ✅ **단계 3 완료** (15분) - 예외 처리
+- 🔄 **단계 4 진행 중** - 통합 테스트
 
 ### 현재 테스트 상황
-- **총 테스트 수**: 30개 (기존 24개 + 새로운 6개)
+- **총 테스트 수**: 34개 (기존 24개 + 새로운 10개)
 - **모든 테스트 통과** ✅
 - **기존 기능 영향 없음** ✅
 

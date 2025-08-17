@@ -280,4 +280,43 @@ public class CaseTest {
         
         assertEquals(GameResult.DRAW, result);
     }
+    
+    @Test
+    void oo_game_should_throw_exception_when_player1_is_null() {
+        Player player2 = new Player("Bob");
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Game(null, player2);
+        });
+    }
+    
+    @Test
+    void oo_game_should_throw_exception_when_player2_is_null() {
+        Player player1 = new Player("Alice");
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Game(player1, null);
+        });
+    }
+    
+    @Test
+    void oo_game_should_throw_exception_when_both_players_null() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Game(null, null);
+        });
+    }
+    
+    @Test
+    void oo_game_judge_should_throw_exception_when_player_choice_is_null() {
+        Player player1 = new Player("Alice");
+        Player player2 = new Player("Bob");
+        player1.setChoice(Choice.ROCK);
+        // player2 choice is null
+        
+        Game game = new Game(player1, player2);
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            game.judge();
+        });
+    }
 }
