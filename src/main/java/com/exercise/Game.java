@@ -18,6 +18,10 @@ public class Game {
         return player2;
     }
     
+    public GameResult judge() {
+        return judge(player1.getChoice(), player2.getChoice());
+    }
+    
     public static GameResult judge(Choice player1Choice, Choice player2Choice) {
         if (player1Choice == null || player2Choice == null) {
             throw new IllegalArgumentException("Player choices cannot be null");

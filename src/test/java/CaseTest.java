@@ -241,4 +241,43 @@ public class CaseTest {
         assertEquals(player2, game.getPlayer2());
         assertEquals("Frank", game.getPlayer2().getName());
     }
+    
+    @Test
+    void oo_game_judge_should_return_player1_win() {
+        Player player1 = new Player("Alice");
+        Player player2 = new Player("Bob");
+        player1.setChoice(Choice.ROCK);
+        player2.setChoice(Choice.SCISSORS);
+        
+        Game game = new Game(player1, player2);
+        GameResult result = game.judge();
+        
+        assertEquals(GameResult.PLAYER1_WIN, result);
+    }
+    
+    @Test
+    void oo_game_judge_should_return_player2_win() {
+        Player player1 = new Player("Charlie");
+        Player player2 = new Player("Diana");
+        player1.setChoice(Choice.SCISSORS);
+        player2.setChoice(Choice.ROCK);
+        
+        Game game = new Game(player1, player2);
+        GameResult result = game.judge();
+        
+        assertEquals(GameResult.PLAYER2_WIN, result);
+    }
+    
+    @Test
+    void oo_game_judge_should_return_draw() {
+        Player player1 = new Player("Eve");
+        Player player2 = new Player("Frank");
+        player1.setChoice(Choice.PAPER);
+        player2.setChoice(Choice.PAPER);
+        
+        Game game = new Game(player1, player2);
+        GameResult result = game.judge();
+        
+        assertEquals(GameResult.DRAW, result);
+    }
 }
