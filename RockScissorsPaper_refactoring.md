@@ -84,10 +84,10 @@ public Player getPlayer2() { ... }
 - [x] 두 플레이어 모두 null이면 IllegalArgumentException 발생
 - [x] 플레이어의 choice가 null이면 IllegalArgumentException 발생
 
-### 4.4 통합 테스트
-- [ ] 새로운 방식으로 전체 게임 플로우 동작
-- [ ] 여러 라운드 게임 가능
-- [ ] 기존 static 메서드와 결과 일치
+### 4.4 통합 테스트 (완료)
+- [x] 새로운 방식으로 전체 게임 플로우 동작
+- [x] 여러 라운드 게임 가능
+- [x] 기존 static 메서드와 결과 일치
 
 ## 5. 구현 단계
 
@@ -108,10 +108,10 @@ public Player getPlayer2() { ... }
 3. ✅ judge() 예외 처리 테스트 (Red)
 4. ✅ judge() 예외 처리 구현 (Green)
 
-### 단계 4: 통합 테스트 및 리팩토링
-1. 통합 테스트 작성
-2. 코드 리팩토링 및 최적화
-3. 기존 테스트와 호환성 확인
+### 단계 4: 통합 테스트 및 리팩토링 (완료)
+1. ✅ 통합 테스트 작성
+2. ✅ 코드 리팩토링 및 최적화
+3. ✅ 기존 테스트와 호환성 확인
 
 ## 6. 하위 호환성 유지 전략
 
@@ -157,25 +157,76 @@ public class Game {
 
 ## 8. 현재 진행 상황
 
-### 🎉 진행 완료 현황
+### 🎉 리팩토링 완료!
 - ✅ **단계 1 완료** (15분) - 기본 구조 
 - ✅ **단계 2 완료** (10분) - 게임 판정
 - ✅ **단계 3 완료** (15분) - 예외 처리
-- 🔄 **단계 4 진행 중** - 통합 테스트
+- ✅ **단계 4 완료** (10분) - 통합 테스트
 
-### 현재 테스트 상황
-- **총 테스트 수**: 34개 (기존 24개 + 새로운 10개)
+### 최종 테스트 결과
+- **총 테스트 수**: 37개 (기존 24개 + 새로운 13개)
 - **모든 테스트 통과** ✅
 - **기존 기능 영향 없음** ✅
+- **완벽한 하위 호환성** ✅
 
 ### 구현된 새로운 기능
 ```java
-// 객체지향 방식으로 게임 생성 및 실행
+// 1. 객체지향 방식으로 게임 생성 및 실행
 Game game = new Game(player1, player2);
 GameResult result = game.judge();
 
-// 기존 static 방식도 여전히 사용 가능 (하위 호환성)
+// 2. 완벽한 예외 처리
+try {
+    Game game = new Game(null, player2); // IllegalArgumentException 발생
+} catch (IllegalArgumentException e) {
+    // 적절한 처리
+}
+
+// 3. 기존 static 방식도 여전히 사용 가능 (하위 호환성)
 GameResult result = Game.judge(choice1, choice2);
+
+// 4. 플레이어 정보 접근
+String player1Name = game.getPlayer1().getName();
+Choice player2Choice = game.getPlayer2().getChoice();
 ```
 
-**예상 소요 시간: 50분** (현재 25분 완료, 25분 남음)
+### 완성된 Game 클래스 구조
+```java
+public class Game {
+    private Player player1;
+    private Player player2;
+    
+    // 생성자 (null 검증 포함)
+    public Game(Player player1, Player player2) { ... }
+    
+    // 인스턴스 메서드
+    public GameResult judge() { ... }
+    public Player getPlayer1() { ... }
+    public Player getPlayer2() { ... }
+    
+    // 기존 static 메서드 (하위 호환성)
+    public static GameResult judge(Choice, Choice) { ... }
+}
+```
+
+## 9. 리팩토링 성과 요약
+
+### 📊 개발 결과
+- **실제 소요 시간: 50분** (예상과 정확히 일치!)
+- **추가된 테스트: 13개**
+- **총 테스트 커버리지: 37개**
+- **코드 품질: 크게 향상**
+
+### 🎯 달성한 목표
+1. ✅ **객체지향 설계**: 게임 상태와 로직을 Game 객체에 캡슐화
+2. ✅ **하위 호환성**: 기존 static 메서드 완전 보존
+3. ✅ **확장성**: 향후 점수, 라운드 관리 등 기능 추가 용이
+4. ✅ **견고함**: 완벽한 예외 처리 및 입력 검증
+5. ✅ **테스트**: TDD 방식으로 모든 기능 검증
+
+### 🚀 리팩토링 효과
+- **이전**: 절차적 프로그래밍 스타일
+- **이후**: 객체지향 프로그래밍 스타일
+- **유지보수성**: 크게 향상
+- **코드 재사용성**: 향상
+- **테스트 용이성**: 향상

@@ -319,4 +319,74 @@ public class CaseTest {
             game.judge();
         });
     }
+    
+    @Test
+    void oo_complete_game_flow_should_work() {
+        // Given: 객체지향 방식으로 게임 생성
+        Player player1 = new Player("Alice");
+        Player player2 = new Player("Bob");
+        player1.setChoice(Choice.ROCK);
+        player2.setChoice(Choice.SCISSORS);
+        
+        Game game = new Game(player1, player2);
+        
+        // When: 게임 판정
+        GameResult result = game.judge();
+        
+        // Then: 결과 확인 및 플레이어 정보 유지
+        assertEquals(GameResult.PLAYER1_WIN, result);
+        assertEquals("Alice", game.getPlayer1().getName());
+        assertEquals("Bob", game.getPlayer2().getName());
+        assertEquals(Choice.ROCK, game.getPlayer1().getChoice());
+        assertEquals(Choice.SCISSORS, game.getPlayer2().getChoice());
+    }
+    
+    @Test
+    void oo_multiple_rounds_should_work() {
+        // Given: 하나의 Game 객체로 여러 라운드
+        Player player1 = new Player("Charlie");
+        Player player2 = new Player("Diana");
+        Game game = new Game(player1, player2);
+        
+        // Round 1: Player1 wins
+        player1.setChoice(Choice.PAPER);
+        player2.setChoice(Choice.ROCK);
+        GameResult round1 = game.judge();
+        assertEquals(GameResult.PLAYER1_WIN, round1);
+        
+        // Round 2: Player2 wins  
+        player1.setChoice(Choice.SCISSORS);
+        player2.setChoice(Choice.ROCK);
+        GameResult round2 = game.judge();
+        assertEquals(GameResult.PLAYER2_WIN, round2);
+        
+        // Round 3: Draw
+        player1.setChoice(Choice.ROCK);
+        player2.setChoice(Choice.ROCK);
+        GameResult round3 = game.judge();
+        assertEquals(GameResult.DRAW, round3);
+        
+        // Players maintained throughout
+        assertEquals("Charlie", game.getPlayer1().getName());
+        assertEquals("Diana", game.getPlayer2().getName());
+    }
+    
+    @Test
+    void oo_and_static_methods_should_return_same_result() {
+        // Given: 같은 선택
+        Player player1 = new Player("Eve");
+        Player player2 = new Player("Frank");
+        player1.setChoice(Choice.PAPER);
+        player2.setChoice(Choice.SCISSORS);
+        
+        // When: 객체지향 방식과 static 방식으로 판정
+        Game game = new Game(player1, player2);
+        GameResult ooResult = game.judge();
+        GameResult staticResult = Game.judge(Choice.PAPER, Choice.SCISSORS);
+        
+        // Then: 결과가 동일해야 함
+        assertEquals(staticResult, ooResult);
+        assertEquals(GameResult.PLAYER2_WIN, ooResult);
+        assertEquals(GameResult.PLAYER2_WIN, staticResult);
+    }
 }
