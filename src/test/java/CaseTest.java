@@ -142,4 +142,69 @@ public class CaseTest {
             new Player("");
         });
     }
+    
+    @Test
+    void complete_game_flow_should_work_player1_wins() {
+        // Given: 두 플레이어 생성
+        Player player1 = new Player("Alice");
+        Player player2 = new Player("Bob");
+        
+        // When: 플레이어들이 선택하고 게임 판정
+        player1.setChoice(Choice.ROCK);
+        player2.setChoice(Choice.SCISSORS);
+        GameResult result = Game.judge(player1.getChoice(), player2.getChoice());
+        
+        // Then: 결과 확인
+        assertEquals(GameResult.PLAYER1_WIN, result);
+        assertEquals("Alice", player1.getName());
+        assertEquals("Bob", player2.getName());
+        assertEquals(Choice.ROCK, player1.getChoice());
+        assertEquals(Choice.SCISSORS, player2.getChoice());
+    }
+    
+    @Test
+    void complete_game_flow_should_work_draw() {
+        // Given: 두 플레이어 생성
+        Player player1 = new Player("Charlie");
+        Player player2 = new Player("Diana");
+        
+        // When: 같은 선택으로 무승부
+        player1.setChoice(Choice.PAPER);
+        player2.setChoice(Choice.PAPER);
+        GameResult result = Game.judge(player1.getChoice(), player2.getChoice());
+        
+        // Then: 무승부 확인
+        assertEquals(GameResult.DRAW, result);
+        assertEquals(Choice.PAPER, player1.getChoice());
+        assertEquals(Choice.PAPER, player2.getChoice());
+    }
+    
+    @Test
+    void multiple_rounds_should_work() {
+        // Given: 두 플레이어 생성
+        Player player1 = new Player("Eve");
+        Player player2 = new Player("Frank");
+        
+        // Round 1: Player1 wins
+        player1.setChoice(Choice.SCISSORS);
+        player2.setChoice(Choice.PAPER);
+        GameResult round1 = Game.judge(player1.getChoice(), player2.getChoice());
+        assertEquals(GameResult.PLAYER1_WIN, round1);
+        
+        // Round 2: Player2 wins
+        player1.setChoice(Choice.ROCK);
+        player2.setChoice(Choice.PAPER);
+        GameResult round2 = Game.judge(player1.getChoice(), player2.getChoice());
+        assertEquals(GameResult.PLAYER2_WIN, round2);
+        
+        // Round 3: Draw
+        player1.setChoice(Choice.SCISSORS);
+        player2.setChoice(Choice.SCISSORS);
+        GameResult round3 = Game.judge(player1.getChoice(), player2.getChoice());
+        assertEquals(GameResult.DRAW, round3);
+        
+        // Players maintain their names throughout
+        assertEquals("Eve", player1.getName());
+        assertEquals("Frank", player2.getName());
+    }
 }
