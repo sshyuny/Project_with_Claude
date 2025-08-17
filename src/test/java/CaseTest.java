@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.exercise.Choice;
 import com.exercise.GameResult;
 import com.exercise.Game;
+import com.exercise.Player;
 
 public class CaseTest {
     
@@ -104,6 +105,41 @@ public class CaseTest {
     void judge_should_throw_exception_when_both_choices_are_null() {
         assertThrows(IllegalArgumentException.class, () -> {
             Game.judge(null, null);
+        });
+    }
+    
+    @Test
+    void player_should_have_name() {
+        Player player = new Player("Alice");
+        assertEquals("Alice", player.getName());
+    }
+    
+    @Test
+    void player_should_set_and_get_choice() {
+        Player player = new Player("Bob");
+        player.setChoice(Choice.ROCK);
+        assertEquals(Choice.ROCK, player.getChoice());
+    }
+    
+    @Test
+    void player_choice_should_be_choice_enum() {
+        Player player = new Player("Charlie");
+        player.setChoice(Choice.PAPER);
+        assertTrue(player.getChoice() instanceof Choice);
+        assertEquals(Choice.PAPER, player.getChoice());
+    }
+    
+    @Test
+    void player_should_throw_exception_when_name_is_null() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Player(null);
+        });
+    }
+    
+    @Test
+    void player_should_throw_exception_when_name_is_empty() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Player("");
         });
     }
 }
